@@ -14,8 +14,6 @@ import com.github.synnerz.talium.layout.Layout
 import com.github.synnerz.talium.utils.MouseState
 import com.github.synnerz.talium.utils.Renderer
 import com.github.synnerz.talium.utils.ScaledResolution
-import com.mojang.blaze3d.systems.RenderSystem
-import com.mojang.renderpearl.backend.opengl.GlStateManager
 import net.minecraft.client.Minecraft
 import org.lwjgl.sdl.SDLKeyboard
 import java.awt.Color
@@ -640,10 +638,10 @@ open class UIBase @JvmOverloads constructor(
         // Avoid doing any further computation if the component is hidden
         if (hidden) return
 
-        if (isMainComponent() && RenderSystem.tryGetDevice()?.deviceInfo?.backendName()?.lowercase() == "opengl") {
-            GlStateManager._enableBlend(0)
-            GlStateManager._disableCull()
-        }
+//        if (isMainComponent() && RenderSystem.tryGetDevice()?.deviceInfo?.backendName()?.lowercase() == "opengl") {
+//            GlStateManager._enableBlend(0)
+//            GlStateManager._disableCull()
+//        }
 
         try {
             // Handle mouse inputs if the component does not have a parent
@@ -683,10 +681,10 @@ open class UIBase @JvmOverloads constructor(
         } finally {
             // Reset stack state only if it's the main component
             if (isMainComponent()) {
-                if (RenderSystem.tryGetDevice()?.deviceInfo?.backendName()?.lowercase() == "opengl") {
-                    GlStateManager._disableBlend(0)
-                    GlStateManager._enableCull()
-                }
+//                if (RenderSystem.tryGetDevice()?.deviceInfo?.backendName()?.lowercase() == "opengl") {
+//                    GlStateManager._disableBlend(0)
+//                    GlStateManager._enableCull()
+//                }
                 ScissorEffect.disableScissor()
             }
         }

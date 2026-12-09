@@ -1,10 +1,9 @@
 package com.github.synnerz.talium.utils.state
 
 import com.mojang.blaze3d.vertex.VertexConsumer
-import com.mojang.renderpearl.api.pipeline.RenderPipeline
+import net.minecraft.client.gui.GuiPipeline
 import net.minecraft.client.gui.navigation.ScreenRectangle
 import net.minecraft.client.gui.render.TextureSetup
-import net.minecraft.client.renderer.RenderPipelines
 import net.minecraft.client.renderer.state.gui.GuiElementRenderState
 import org.joml.Matrix3x2f
 import kotlin.math.ceil
@@ -15,7 +14,7 @@ class GradientRectangleState(
     val x2: Float, val y2: Float,
     val col11: Int, val col21: Int,
     val col12: Int, val col22: Int,
-    val pipeline: RenderPipeline? = null,
+    val pipeline: GuiPipeline? = null,
     val textureSetup: TextureSetup? = null,
     val scissorArea: ScreenRectangle? = null,
     bounds: ScreenRectangle? = null,
@@ -26,7 +25,7 @@ class GradientRectangleState(
         x2: Double, y2: Double,
         col11: Int, col21: Int,
         col12: Int, col22: Int,
-        pipeline: RenderPipeline? = null,
+        pipeline: GuiPipeline? = null,
         textureSetup: TextureSetup? = null,
         scissorArea: ScreenRectangle? = null,
         bounds: ScreenRectangle? = null,
@@ -49,7 +48,7 @@ class GradientRectangleState(
         scissorArea
     )
 
-    override fun pipeline(): RenderPipeline = pipeline ?: RenderPipelines.GUI
+    override fun pipeline(): GuiPipeline = pipeline ?: GuiPipeline.DEFAULT
     override fun textureSetup(): TextureSetup = textureSetup ?: TextureSetup.noTexture()
     override fun scissorArea(): ScreenRectangle? = scissorArea
     override fun bounds(): ScreenRectangle? = bounds

@@ -7,8 +7,8 @@ import com.github.synnerz.talium.utils.state.SimpleLineState
 import net.minecraft.ChatFormatting
 import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.Font
+import net.minecraft.client.gui.GuiPipeline
 import net.minecraft.client.gui.navigation.ScreenRectangle
-import net.minecraft.client.renderer.RenderPipelines
 import net.minecraft.client.renderer.state.gui.GuiElementRenderState
 import net.minecraft.client.renderer.state.gui.GuiRenderState
 import net.minecraft.client.renderer.state.gui.GuiTextRenderState
@@ -16,7 +16,6 @@ import net.minecraft.network.chat.Component
 import org.joml.Matrix3x2f
 import org.joml.Matrix3x2fStack
 import java.awt.Color
-import kotlin.math.max
 
 object Renderer {
     private val guiRenderState: GuiRenderState by lazy {
@@ -63,7 +62,7 @@ object Renderer {
                 x1, y1, x2, y2,
                 color.rgb, color.rgb,
                 color.rgb, color.rgb,
-                RenderPipelines.GUI_INVERT,
+                GuiPipeline.INVERT,
                 scissorArea = scissorStack.peek()
             )
         )
@@ -165,10 +164,10 @@ object Renderer {
     }
 
     fun getMouseX(sr: ScaledResolution): Double =
-        sr.mxr * sr.scaledWidth_double / max(1, sr.screenWidth)
+        sr.mxr// * sr.scaledWidth_double / max(1, sr.screenWidth)
 
     fun getMouseY(sr: ScaledResolution): Double =
-        sr.myr * sr.scaledHeight_double / max(1, sr.screenHeight)
+        sr.myr// * sr.scaledHeight_double / max(1, sr.screenHeight)
 
     @JvmOverloads
     fun drawString(text: String, x: Float, y: Float, shadow: Boolean = false, color: Int = WHITE) {

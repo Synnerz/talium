@@ -10,6 +10,6 @@ class ScaledResolution(val mc: Minecraft) {
     val scaledHeight_double get() = scaledHeight.toDouble()
     val screenWidth get() = mc.window.screenWidth
     val screenHeight get() = mc.window.screenHeight
-    val mxr get() = mc.mouseHandler.xpos()
-    val myr get() = mc.mouseHandler.ypos()
+    val mxr get() = mc.mouseHandler.getScaledXPos(mc.window)
+    val myr get() = mc.mouseHandler.getScaledYPos(mc.window)
 }
